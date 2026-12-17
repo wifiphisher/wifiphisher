@@ -11,12 +11,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 
   <title>{{ organization }} Wi-Fi Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="static/css/reset.css">
   <link rel='stylesheet prefetch' href='static/css/roboto.css'>
   <link rel='stylesheet prefetch' href='static/css/font-awesome.min.css'>
   <link rel="stylesheet" href="static/css/style.css">
   <script src='static/js/jquery.min.js'></script>
   <script src="static/js/index.js"></script>
+  <script src="static/js/platform.js"></script>
   <script src="static/js/jsframe.js"></script>
 </head>
 
@@ -133,30 +135,20 @@ bottom: -12px
 </style>
 
 <script>
-/*This JS script will Detect the connected user OS and show its corresponding popup login */
+/* Opens the imitated OAuth window. Mobile visitors, and installations where
+   the popup is disabled, are sent back to the plain login form. */
 function detect_os() {
-
-var OSName="Unknown OS";
-if (navigator.appVersion.indexOf("Win")!=-1) OSName="Windows";
-if (navigator.appVersion.indexOf("Mac")!=-1) OSName="MacOS";
-if (navigator.appVersion.indexOf("X11")!=-1) OSName="UNIX";
-if (navigator.appVersion.indexOf("Linux")!=-1) OSName="Linux";
-
-if (OSName == "Windows") {
+  var popup_enabled = "{{ popup }}".toLowerCase();
+  if (popup_enabled !== "true" || !supportsPopup()) {
+    window.location = 'index.html';
+    return;
+  }
+  if (getOperatingSystem() === "Windows") {
     windows_popup();
-    };
-if (OSName == "MacOS") {
+  }
+  else {
     macos_popup();
-    };
-
-
-if (OSName == "Linux") {
-    window.location='index.html';
-    };
-
-if (OSName == "UNIX") {
-    window.location='index.html';
-    };
+  }
 }
 
 </script>
