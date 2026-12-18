@@ -10,6 +10,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 -->
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ organization }} Wi-Fi Service</title>
   <link rel="stylesheet" href="static/css/reset.css">
   <link rel='stylesheet prefetch' href='static/css/roboto.css'>
@@ -17,6 +18,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <link rel="stylesheet" href="static/css/style.css">
   <script src='static/js/jquery.min.js'></script>
   <script src="static/js/index.js"></script>
+  <script src="static/js/platform.js"></script>
 </head>
 
 <style>
@@ -46,48 +48,14 @@ body {
 </style>
 
 <script>
+/* If the popup is enabled and the visitor is on a desktop OS, send them to
+   the page that imitates the OAuth window. Everyone else keeps this form. */
 function oauth_popup() {
-  var popup_enabled = {{ popup }};
-  if (popup_enabled === true) {
-    detect_os();
-  }
-  else {
-    return false;
+  var popup_enabled = "{{ popup }}".toLowerCase() === "true";
+  if (popup_enabled && supportsPopup()) {
+    window.location = 'login.html';
   }
 }
-</script>
-
-
-
-<script>
-/* If the popup value has been set to true then this script will do a OS discovery to the connected user browser and if he's OS is compatible with the JS popup then he will be redirected to the login page but if he's not then he will stay on this Oauth login page (the default one). */
-function detect_os() {
-
-var OSName="Unknown OS";
-if (navigator.appVersion.indexOf("Win")!=-1) OSName="Windows";
-if (navigator.appVersion.indexOf("Mac")!=-1) OSName="MacOS";
-if (navigator.appVersion.indexOf("X11")!=-1) OSName="UNIX";
-if (navigator.appVersion.indexOf("Linux")!=-1) OSName="Linux";
-
-
-
-if (OSName == "Windows") {
-window.location='login.html';
-    };
-if (OSName == "MacOS") {
-window.location='login.html';
-    };
-
-
-if (OSName == "Linux") {
-return false;
-    };
-
-if (OSName == "UNIX") {
-return false;
-    };
-}
-
 </script>
 
 <body onload="oauth_popup()">
